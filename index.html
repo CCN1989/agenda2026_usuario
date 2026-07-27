@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Novo Compromisso | CTG Chama Nativa - Esteio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --laranja: #EF8A2E;
+    --laranja-escuro: #D6501F;
+    --carvao: #211D1A;
+    --texto: #3A322C;
+    --texto-suave: #7A7168;
+    --fundo: #FBF7F2;
+    --cartao: #FFFFFF;
+    --linha: #ECE4DA;
+    --teal: #10545A;
+    --verde: #2E7D4F;
+    --vermelho: #B3261E;
+    --raio: 14px;
+    --sombra: 0 2px 10px rgba(33,29,26,0.06);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--fundo);
+    color:var(--texto);
+    font-family:'Inter',system-ui,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+
+  header.topo{
+    background:linear-gradient(135deg, var(--laranja) 0%, var(--laranja-escuro) 100%);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px clamp(16px,4vw,40px);
+    box-shadow:0 3px 14px rgba(196,70,10,0.25);
+  }
+  .logo-slot{
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.55);
+    box-shadow:0 1px 4px rgba(0,0,0,0.18);
+  }
+  .logo-slot img{width:100%;height:100%;object-fit:contain;}
+  .topo-titulo h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(20px,3vw,28px);
+    margin:0;
+    line-height:1.1;
+  }
+  .topo-titulo p{
+    margin:2px 0 0;
+    font-size:13px;
+    opacity:0.9;
+    font-weight:500;
+  }
+
+  main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    padding:28px 16px 60px;
+  }
+
+  .cartao{
+    background:var(--cartao);
+    border:1px solid var(--linha);
+    border-radius:var(--raio);
+    box-shadow:var(--sombra);
+    padding:26px 24px 24px;
+    width:100%;
+    max-width:460px;
+    height:fit-content;
+  }
+
+  .cartao h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:19px;
+    margin:0 0 4px;
+    color:var(--carvao);
+  }
+  .cartao .subtexto{
+    font-size:13px;
+    color:var(--texto-suave);
+    margin:0 0 22px;
+  }
+
+  label{
+    display:block;
+    font-size:13px;
+    font-weight:600;
+    color:var(--texto);
+    margin-bottom:6px;
+  }
+  label .opcional{
+    font-weight:400;
+    color:var(--texto-suave);
+    font-size:12px;
+  }
+  .campo{margin-bottom:18px;}
+  input[type="date"],
+  input[type="time"],
+  input[type="text"]{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:1.5px solid var(--linha);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    color:var(--carvao);
+    background:#fff;
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  input:focus{border-color:var(--laranja);}
+
+  .linha-dupla{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+
+  button.enviar{
+    width:100%;
+    border:none;
+    background:var(--laranja-escuro);
+    color:#fff;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:16px;
+    padding:14px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:6px;
+    transition:background .15s ease, transform .1s ease;
+  }
+  button.enviar:hover{background:var(--laranja);}
+  button.enviar:active{transform:scale(0.98);}
+  button.enviar:disabled{opacity:0.6;cursor:default;}
+
+  .mensagem{
+    margin-top:16px;
+    padding:12px 14px;
+    border-radius:10px;
+    font-size:14px;
+    display:none;
+  }
+  .mensagem.sucesso{
+    display:block;
+    background:#EAF6EE;
+    color:var(--verde);
+    border:1px solid #BFE4CB;
+  }
+  .mensagem.erro{
+    display:block;
+    background:#FBEAE9;
+    color:var(--vermelho);
+    border:1px solid #F1C4C1;
+  }
+
+  @media (max-width:420px){
+    .linha-dupla{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="logo-slot" id="logoSlot"></div>
+  <div class="topo-titulo">
+    <h1>Novo Compromisso</h1>
+    <p>CTG Chama Nativa &middot; Esteio</p>
+  </div>
+</header>
+
+<main>
+  <div class="cartao">
+    <h2>Adicionar à agenda</h2>
+    <p class="subtexto">Preencha os dados abaixo. O compromisso aparece na agenda em alguns minutos.</p>
+
+    <form id="formCompromisso">
+      <div class="linha-dupla">
+        <div class="campo">
+          <label for="campoData">Data</label>
+          <input type="date" id="campoData" name="Data" required>
+        </div>
+        <div class="campo">
+          <label for="campoHora">Hora</label>
+          <input type="time" id="campoHora" name="Hora" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="campoTitulo">Título</label>
+        <input type="text" id="campoTitulo" name="Titulo" placeholder="Ex: Reunião de patronagem" required>
+      </div>
+
+      <div class="campo">
+        <label for="campoLocal">Local <span class="opcional">(opcional)</span></label>
+        <input type="text" id="campoLocal" name="Local" placeholder="Ex: Sede do CTG">
+      </div>
+
+      <button type="submit" class="enviar" id="botaoEnviar">Enviar</button>
+
+      <div class="mensagem" id="mensagem"></div>
+    </form>
+  </div>
+</main>
+
+<script>
+/* =========================================================================
+   CONFIGURAÇÃO
+   =========================================================================
+   APPS_SCRIPT_URL: cole aqui a URL do Web App do Google Apps Script
+   (veja o passo a passo no README.md, seção "Formulário de lançamento").
+   ========================================================================= */
+
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEnFGARF0el3heZ2eyKcjb1Op71lQyiMhZA93mut4KZjdUsBhjtOkmZS3hHvm6d95D/exec";
+  const LOGO_URL = "https://raw.githubusercontent.com/CCN1989/Imagens/refs/heads/main/Logo%20PNG.png";
+
+/* ========================================================================= */
+
+  if (LOGO_URL) {
+    document.getElementById('logoSlot').innerHTML = `<img src="${LOGO_URL}" alt="logo">`;
+  }
+
+  function paraDataBR(valorISO){
+    // input type=date entrega AAAA-MM-DD -> convertemos para DD/MM/AAAA
+    const partes = valorISO.split('-');
+    if(partes.length !== 3) return valorISO;
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+  }
+
+  const form = document.getElementById('formCompromisso');
+  const botao = document.getElementById('botaoEnviar');
+  const mensagem = document.getElementById('mensagem');
+
+  form.addEventListener('submit', function(evento){
+    evento.preventDefault();
+    mensagem.className = 'mensagem';
+    mensagem.textContent = '';
+
+    if(!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('COLE_AQUI')){
+      mensagem.className = 'mensagem erro';
+      mensagem.textContent = 'Este formulário ainda não foi configurado (falta a URL do Apps Script no arquivo formulario.html). Avise quem administra a agenda.';
+      return;
+    }
+
+    const dados = {
+      Data: paraDataBR(document.getElementById('campoData').value),
+      Hora: document.getElementById('campoHora').value,
+      Titulo: document.getElementById('campoTitulo').value.trim(),
+      Local: document.getElementById('campoLocal').value.trim()
+    };
+
+    if(!dados.Data || !dados.Hora || !dados.Titulo){
+      mensagem.className = 'mensagem erro';
+      mensagem.textContent = 'Preencha ao menos Data, Hora e Título.';
+      return;
+    }
+
+    botao.disabled = true;
+    botao.textContent = 'Enviando...';
+
+    const corpo = new URLSearchParams(dados);
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors', // o Apps Script Web App não devolve cabeçalhos CORS; enviamos sem ler a resposta
+      body: corpo
+    })
+    .then(function(){
+      mensagem.className = 'mensagem sucesso';
+      mensagem.textContent = 'Compromisso enviado com sucesso!';
+      form.reset();
+    })
+    .catch(function(erro){
+      mensagem.className = 'mensagem erro';
+      mensagem.textContent = 'Não foi possível enviar. Verifique sua conexão e tente novamente.';
+    })
+    .finally(function(){
+      botao.disabled = false;
+      botao.textContent = 'Enviar';
+    });
+  });
+</script>
+
+</body>
+</html>
